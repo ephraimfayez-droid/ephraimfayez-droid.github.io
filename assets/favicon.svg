@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Ephraim Fayez">
+  <rect width="100" height="100" rx="14" fill="#0E1A2B"/>
+  <g transform="translate(9 9) scale(0.82)">
+    <path fill="#F5F2EA" d="M14 42C36 36 62 18 84 18V30C60 32 36 48 14 42Z"/>
+    <path fill="#F5F2EA" d="M14 66C36 60 62 42 84 42V54C60 56 36 72 14 66Z"/>
+    <path fill="#C8E63C" d="M14 90C36 84 62 66 84 66V78C60 80 36 96 14 90Z"/>
+  </g>
+</svg>
