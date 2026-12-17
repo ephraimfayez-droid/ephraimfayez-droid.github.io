@@ -419,11 +419,16 @@ html[dir=rtl] .nums b{direction:ltr;unicode-bidi:isolate;text-align:right}
 .expsec .exp .row b{font-size:clamp(19px,1.9vw,25px);letter-spacing:-.01em}
 .expsec .exp .row small{font-size:13.5px;margin-top:2px}
 .expsec .exp .row p{font-size:14.5px}
+.exp .cos{display:flex;flex-wrap:wrap;align-items:baseline;grid-column:1/-1;margin-top:4px;color:var(--lime);font-size:13.5px;line-height:1.6}
+.exp .cos span{white-space:nowrap}
+.exp .cos span:not(:last-child)::after{content:"\00B7";margin:0 .55em;opacity:.55}
+.expsec .stext>.row small{display:block;margin-top:5px;color:#C9CED8;font-size:13.5px;line-height:1.5}
+@media (max-width:700px){.exp .cos{gap:.15em 1.1em}.exp .cos span:not(:last-child)::after{content:none}}
 @media (max-width:899px){.slide .panel h2.big{margin-top:16px}}
 @media (max-width:820px){
  .hero2{display:block;padding:88px 20px 36px}
  .hero2 .glow{display:none}
- .hfig{position:relative;inset:auto;width:auto;height:auto;aspect-ratio:1/1.12;margin:0 -20px 24px;transform:none;-webkit-mask-image:linear-gradient(180deg,#000 60%,transparent 100%);mask-image:linear-gradient(180deg,#000 60%,transparent 100%)}
+ .hfig{position:relative;inset:auto;width:auto;height:auto;aspect-ratio:684/756;margin:0 -20px 24px;transform:none;-webkit-mask-image:linear-gradient(180deg,#000 60%,transparent 100%);mask-image:linear-gradient(180deg,#000 60%,transparent 100%)}
  .hfig img{object-position:50% 5%}
  .htext{width:100%;margin:0;text-align:start;align-items:flex-start;padding-block:0}
  .hero2 .cta{justify-content:flex-start}
@@ -471,7 +476,7 @@ html[lang="ar"] .story .svis .pw img{scale:-1 1}
 <main id="top">
 <section class="hero2" id="top">
 <div class="glow" aria-hidden="true"></div><div class="floor" aria-hidden="true"></div>
-<div class="hfig"><img src="assets/hero3.webp" alt="Ephraim Fayez seated in an armchair" width="1000" height="1215" fetchpriority="high" decoding="async"></div><div class="hblend" aria-hidden="true"></div>
+<div class="hfig"><img src="assets/hero4.webp" alt="Ephraim Fayez seated in an armchair" width="684" height="756" fetchpriority="high" decoding="async"></div><div class="hblend" aria-hidden="true"></div>
 <div class="htext">
 <div class="avail"><i aria-hidden="true"></i><span data-en="Open to freelance and full-time" data-ar="متاح لشغل فريلانس وفل تايم">Open to freelance and full-time</span></div>
 <h1><span data-en="Hi, I’m" data-ar="أهلاً، أنا">Hi, I’m</span> <em data-en="Ephraim." data-ar="إفرايم.">Ephraim.</em></h1>
@@ -522,7 +527,7 @@ html[lang="ar"] .story .svis .pw img{scale:-1 1}
 <div class="smeta"><span data-en="Portfolio" data-ar="البورتفوليو">Portfolio</span><span data-en="Giza, Egypt" data-ar="الجيزة، مصر">Giza, Egypt</span></div>
 <div class="sbody"><div class="stext">
 <h2 class="big"><span data-en="My experience" data-ar="خبرتي">My experience</span></h2>
-<div class="exp"><div class="row"><b><span data-en="Senior Graphic Designer" data-ar="مصمم جرافيك سينيور">Senior Graphic Designer</span></b><small>Replan Media Agency</small><p><span data-en="Video editing, brand identity, social media posts, prints" data-ar="مونتاج الفيديو، الهوية البصرية، منشورات السوشيال ميديا، المطبوعات">Video editing, brand identity, social media posts, prints</span></p></div><div class="row"><b><span data-en="Graphic Designer" data-ar="مصمم جرافيك">Graphic Designer</span></b><small>K Group</small><p><span data-en="Social media posts and company profiles" data-ar="منشورات السوشيال ميديا وبروفايلات الشركات">Social media posts and company profiles</span></p></div><div class="row"><b><span data-en="Graphic Designer" data-ar="مصمم جرافيك">Graphic Designer</span></b><small>Europe Aviation Academy</small><p><span data-en="Social media content, logos and visual identities." data-ar="محتوى سوشيال ميديا ولوجوهات وهويات بصرية.">Social media content, logos and visual identities.</span></p></div><div class="row"><b><span data-en="Graphic Designer" data-ar="مصمم جرافيك">Graphic Designer</span></b><small>The Market</small><p><span data-en="Social media content, logos and visual identities." data-ar="محتوى سوشيال ميديا ولوجوهات وهويات بصرية.">Social media content, logos and visual identities.</span></p></div><div class="row"><b><span data-en="Graphic Designer" data-ar="مصمم جرافيك">Graphic Designer</span></b><small>TECH CARE for Programming</small><p><span data-en="Website design and logos." data-ar="تصميم مواقع ولوجوهات.">Website design and logos.</span></p></div><div class="row"><b><span data-en="Teaching Assistant" data-ar="مساعد تدريس">Teaching Assistant</span></b><small>Artist Team</small><p><span data-en="Assisted an abilities course for secondary school students." data-ar="ساعدت في كورس قدرات لطلاب الثانوي.">Assisted an abilities course for secondary school students.</span></p></div>
+<div class="exp"><div class="row"><b><span data-en="Senior Graphic Designer" data-ar="مصمم جرافيك سينيور">Senior Graphic Designer</span></b><div class="cos"><span>Replan Media Agency</span><span>K Group</span><span>Europe Aviation Academy</span><span>The Market</span><span>TECH CARE for Programming</span></div><p><span data-en="Video editing, brand identity, social media posts, prints, logos and website design." data-ar="مونتاج الفيديو، الهوية البصرية، منشورات السوشيال ميديا، المطبوعات، اللوجوهات وتصميم المواقع.">Video editing, brand identity, social media posts, prints, logos and website design.</span></p></div></div>
 <h3><span data-en="Education" data-ar="التعليم">Education</span></h3>
 <div class="row"><b><span data-en="Bachelor’s Degree in Applied Arts" data-ar="بكالوريوس الفنون التطبيقية">Bachelor’s Degree in Applied Arts</span></b><small><span data-en="Interior Design and Furniture Department, Helwan University" data-ar="قسم التصميم الداخلي والأثاث، جامعة حلوان">Interior Design and Furniture Department, Helwan University</span></small></div>
 </div></div></div>
