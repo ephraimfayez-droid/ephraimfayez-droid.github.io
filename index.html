@@ -283,8 +283,7 @@ html[lang=ar] .hsub{letter-spacing:0;font-size:16px;text-transform:none}
 .cf{position:relative;perspective:1500px;margin:0 0 var(--s4);outline:none}
 .cf-stage{position:relative;height:clamp(330px,44vw,500px);transform-style:preserve-3d;touch-action:pan-y;user-select:none}
 .cf-item{position:absolute;left:50%;top:0;width:clamp(210px,29vw,380px);height:100%;margin-left:calc(clamp(210px,29vw,380px) / -2);padding:0;border-radius:18px;overflow:hidden;background:var(--cf-bg);border:1px solid rgba(var(--on-rgb),.16);box-shadow:var(--card-shadow);cursor:pointer;transition:transform .85s cubic-bezier(.2,.7,.2,1),opacity .6s,filter .6s}
-.cf-item.fit{background:#D8EBFB}
-.cf-item.fit img{object-fit:contain}
+.cf-item.zoom img{object-fit:cover;object-position:63% 50%}
 .cf-item img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
 .cf-item.act{border-color:var(--accent-rule-soft)}
 .cf-cap{text-align:center;margin-top:22px;font:700 clamp(20px,2.2vw,30px)/1.2 var(--fd)}
@@ -699,7 +698,7 @@ if(FEAT)cards=[FEAT].concat(cards.filter(function(c){return c!==FEAT}));
 if(cf&&cards.length){
  var st=cf.querySelector(".cf-stage"),cap=cf.querySelector(".cf-cap"),dots=cf.querySelector(".cf-dots"),N=cards.length;
  cards.forEach(function(c,i){var b=document.createElement("button");b.type="button";b.className="cf-item";
-  var im=document.createElement("img");im.src=c.querySelector("img").getAttribute("src");im.alt="";im.draggable=false;b.appendChild(im);if(c.getAttribute("data-proj")==="square-kufic")b.classList.add("fit");
+  var im=document.createElement("img");var _s=c.querySelector("img").getAttribute("src");if(c.getAttribute("data-proj")==="square-kufic"){_s="assets/projects/square-kufic/08.webp";b.classList.add("zoom")}im.src=_s;im.alt="";im.draggable=false;b.appendChild(im);
   b.addEventListener("click",function(){if(cf._drag)return;if(i===act)c.click();else go(i)});st.appendChild(b);items.push(b);dots.appendChild(document.createElement("i"))});
  var off=function(i){var d=i-act;if(d>N/2)d-=N;if(d<-N/2)d+=N;return Math.max(-4,Math.min(4,d))};
  var caption=function(){var c=cards[act],t=c.querySelector(".t"),k=c.querySelector("small");cap.innerHTML="<span>"+(t?t.textContent:"")+"</span><small>"+(k?k.textContent:"")+"</small>";
