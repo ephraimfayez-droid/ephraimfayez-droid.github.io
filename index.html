@@ -877,6 +877,7 @@ setTimeout(function(){$$(".rv:not(.in),.svis:not(.in),.exp .row:not(.in),.g:not(
       }
       var w=unit*span+GAP*(span-1);
       var h=Math.round(w/ar);
+      c.classList.add('in');
       c.style.width=w+'px';
       c.style.left=(best*(unit+GAP))+'px';
       c.style.top=bestH+'px';
