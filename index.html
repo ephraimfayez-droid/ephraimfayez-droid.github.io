@@ -968,5 +968,62 @@ html[data-theme=light] .fchip{border-color:rgba(14,26,43,.22)}
   window.__packWork=packAll;
 })();
 </script>
+<script>
+/* deep links: a project link opens the site with that project's viewer open.
+   navigation only - it selects the project's own filter chip, then opens the
+   project the same way a click on its card does. an unknown or malformed
+   ?p= value is ignored and the normal All work view stays as it is. */
+(function(){
+  var KEY="p";
+  function params(){try{return new URLSearchParams(location.search)}catch(e){return null}}
+  function wanted(){var q=params();if(!q)return "";var v=q.get(KEY);return v?String(v).trim().toLowerCase():""}
+  function known(s){return !!(s&&window.PROJECTS&&Object.prototype.hasOwnProperty.call(PROJECTS,s))}
+  function cardFor(s){return document.querySelector('#grid .card[data-proj="'+s+'"]')}
+  function setUrl(s){
+    try{
+      var q=params(),keep=[];
+      if(q)q.forEach(function(v,k){if(k!==KEY)keep.push(encodeURIComponent(k)+"="+encodeURIComponent(v))});
+      var search=keep.length?"?"+keep.join("&"):"";
+      if(s)search=(search?search+"&":"?")+KEY+"="+encodeURIComponent(s);
+      history.replaceState(null,"",location.pathname+search+location.hash);
+    }catch(e){}
+  }
+  function filterFor(card){
+    var sec=card.getAttribute("data-sec")||"all";
+    var chip=document.querySelector('.fchip[data-sec="'+sec+'"]')||document.querySelector('.fchip[data-sec="all"]');
+    if(chip&&!chip.classList.contains("on"))chip.click();
+  }
+  function toWork(){
+    var w=document.getElementById("work");if(!w)return;
+    var root=document.documentElement,prev=root.style.scrollBehavior;
+    root.style.scrollBehavior="auto";
+    try{window.scrollTo(0,Math.max(0,w.getBoundingClientRect().top+window.scrollY-64))}catch(e){}
+    root.style.scrollBehavior=prev;
+  }
+  function openFromUrl(){
+    var s=wanted();
+    if(!known(s))return;
+    var card=cardFor(s);
+    if(!card||typeof window.dopen!=="function")return;
+    filterFor(card);
+    toWork();
+    window.dopen(s);
+  }
+  /* keep the address bar truthful: opening a project writes ?p=, closing clears it */
+  var openProject=window.dopen;
+  if(typeof openProject==="function"){
+    window.dopen=function(s){
+      var r=openProject.apply(this,arguments);
+      if(known(s))setUrl(s);
+      return r;
+    };
+  }
+  var dlg=document.getElementById("dlg");
+  if(dlg)dlg.addEventListener("close",function(){setUrl("")});
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",openFromUrl);
+  else openFromUrl();
+})();
+</script>
 </body>
 </html>
+
